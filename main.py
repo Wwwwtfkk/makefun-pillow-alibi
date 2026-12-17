@@ -1,19 +1,20 @@
-"""The Pillow's Alibi: one line to /output/entry.txt."""
-import os
+"""Pillow alibi entry: jealous of the phone, innocent of the lateness."""
 
-# Pillow's defence: jealous of the phone, not guilty of the lateness.
-LINE = (
+import os
+from pathlib import Path
+
+ENTRY = (
     "I didn't make you late; I held your dreams hostage because "
     "you keep abandoning me for a glowing rectangle."
 )
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+def write_entry() -> str:
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(ENTRY + "\n", encoding="utf-8")
+    return ENTRY
 
 
 if __name__ == "__main__":
-    main()
+    print(write_entry())
